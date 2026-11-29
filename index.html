@@ -71,61 +71,98 @@
   }
   .floor{
     position:relative;
-    display:grid;grid-template-columns:1fr 1fr;gap:8px 6px;
-    padding:12px 8px 14px;border-radius:18px;
-    background:
-      repeating-linear-gradient(90deg, rgba(150,105,60,.07) 0 1px, rgba(0,0,0,0) 1px 52px),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.30) 0 1px, rgba(0,0,0,0) 1px 34px),
-      linear-gradient(165deg,#f3e0c2 0%, #e8cca4 100%);
-    box-shadow:inset 0 0 0 1px rgba(180,140,90,.22), inset 0 12px 26px rgba(150,110,60,.10);
+    aspect-ratio:1402 / 1122;
+    border-radius:16px;
+    overflow:hidden;
+    background:#efdfc4;
+    box-shadow:0 0 0 1px rgba(180,140,90,.22), 0 3px 12px rgba(150,110,60,.10);
+    -webkit-user-select:none;user-select:none;
   }
-  .desk{
-    display:flex;flex-direction:column;align-items:center;
-    padding:8px 5px 11px;border-radius:16px;border:0;background:transparent;
-    cursor:pointer;text-align:center;font:inherit;color:inherit;
-    transition:background .18s ease, box-shadow .18s ease, transform .12s ease;
-    -webkit-tap-highlight-color:transparent;
-    touch-action:manipulation;
+  .floor picture{position:absolute;inset:0;display:block}
+  .floor .bg{
+    position:absolute;inset:0;display:block;width:100%;height:100%;
+    object-fit:cover;object-position:center;
+    -webkit-user-drag:none;
   }
-  .desk:active{transform:scale(.985)}
-  .desk:focus-visible{outline:3px solid #e0a85e;outline-offset:2px}
-  .desk[aria-pressed="true"]{
-    background:rgba(255,253,247,.9);
-    box-shadow:0 6px 18px rgba(140,100,60,.16), inset 0 0 0 2px rgba(201,138,82,.38);
+
+  /* 캐릭터 클릭 영역 */
+  .spot{
+    position:absolute;margin:0;padding:0;border:0;background:transparent;
+    border-radius:16px;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
   }
-  .desk.boss{grid-column:1 / -1;width:min(100%,352px);justify-self:center}
+  .spot:focus-visible{outline:3px solid #e0a85e;outline-offset:1px}
+  .spot::before{
+    content:"";position:absolute;inset:-9% -7%;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,206,124,.42), rgba(255,206,124,.16) 60%, rgba(255,206,124,0) 78%);
+    opacity:0;transition:opacity .3s ease;pointer-events:none;
+  }
+  .spot[aria-pressed="true"]::before{opacity:1;animation:halo 3.6s ease-in-out infinite}
+  .spot[aria-pressed="true"]::after{
+    content:"";position:absolute;inset:-3% -2%;border-radius:50%;
+    border:1.5px solid rgba(255,232,190,.55);
+    opacity:.9;pointer-events:none;
+  }
+  @keyframes halo{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  /* 말풍선 + 이름 배지 */
+  .card{
+    position:absolute;z-index:3;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    transform:translate(-50%,-100%);
+    width:max-content;max-width:210px;
+    cursor:pointer;
+    filter:drop-shadow(0 6px 11px rgba(118,82,44,.20));
+  }
   .bubble{
-    position:relative;width:100%;min-height:44px;
-    display:flex;align-items:center;justify-content:center;
-    padding:6px 10px;border-radius:13px;
-    background:#fffdf7;border:1.5px solid #e9dac3;
-    font-size:12px;line-height:1.45;color:#5d4c3b;
-    overflow-wrap:anywhere;
-    box-shadow:0 2px 0 rgba(180,140,90,.07);
+    position:relative;margin:0;padding:7px 11px 8px;border-radius:13px;
+    background:rgba(255,253,247,.96);
+    border:1.5px solid rgba(214,187,150,.95);
+    font-size:12px;line-height:1.42;font-weight:600;color:#5a4a39;
+    text-align:center;overflow-wrap:anywhere;
   }
   .bubble::after{
-    content:"";position:absolute;left:50%;bottom:-6px;width:11px;height:11px;
-    background:#fffdf7;border-right:1.5px solid #e9dac3;border-bottom:1.5px solid #e9dac3;
+    content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;
+    background:rgba(255,253,247,.97);
+    border-right:1.5px solid rgba(214,187,150,.95);
+    border-bottom:1.5px solid rgba(214,187,150,.95);
     transform:translateX(-50%) rotate(45deg);border-bottom-right-radius:2px;
   }
-  .scene{display:block;width:100%;max-width:150px;margin:7px 0 0}
-  .scene svg{display:block;width:100%;height:auto}
-  .desk.boss .scene{max-width:196px}
-  .plate{
-    display:inline-flex;align-items:baseline;gap:5px;margin-top:3px;
-    background:#fffaf0;border:1px solid #f1e3cd;border-radius:9px;
-    padding:3px 9px;box-shadow:0 1px 0 rgba(160,120,80,.12);
+  .badge{
+    position:relative;display:inline-flex;align-items:center;gap:5px;
+    max-width:100%;padding:2px 9px 4px;border-radius:999px;
+    background:rgba(255,251,241,.97);border:1px solid rgba(226,203,167,1);
+    font-size:11px;font-weight:800;color:#6b4f2e;letter-spacing:-.01em;
+    white-space:nowrap;overflow:hidden;
+    box-shadow:0 1px 3px rgba(118,82,44,.14);
   }
-  .plate b{font-size:13px;font-weight:800;letter-spacing:-.01em}
-  .plate i{font-style:normal;font-size:10.5px;color:var(--ink-3);font-weight:600}
-  .mini{width:62px;height:5px;border-radius:99px;background:#efe2cd;overflow:hidden;margin-top:6px}
-  .mini > i{display:block;height:100%;width:0%;border-radius:99px;background:var(--green);transition:width .3s ease}
+  .badge > b{font-weight:800}
+  .badge > i{font-style:normal;font-size:9.5px;font-weight:600;color:#a08a6c}
+  .badge .mini{position:absolute;left:7px;right:7px;bottom:1.6px;height:2px;border-radius:99px;background:rgba(190,160,120,.28);overflow:hidden}
+  .badge .mini > i{display:block;height:100%;width:0%;border-radius:99px;background:#5aa150;transition:width .35s ease}
+  .card.sel .bubble{border-color:#dcb478;background:#fffdf6}
+  .card.sel .badge{background:#4d8f45;border-color:#3f7a3a;color:#fff;box-shadow:0 2px 6px rgba(63,122,58,.32)}
+  .card.sel .badge > i{color:rgba(255,255,255,.82)}
+  .card.sel .badge .mini{background:rgba(255,255,255,.30)}
+  .card.sel .badge .mini > i{background:#d9f0c9}
+
+  /* 캐릭터별 말풍선 자리 (캐릭터 머리 위) */
+  .c-minseong{left:54%;top:12%}
+  .c-keyring{left:17.4%;top:38.1%}
+  .c-pickle{left:30.3%;top:53.4%}
+  .c-muse{left:67.4%;top:48.1%}
+  .c-bui{left:84.6%;top:46.8%}
+
   .hint{margin:10px 4px 8px;font-size:11.5px;color:var(--ink-3);text-align:center}
 
   /* ── detail ───────────────────────────── */
   .detail{padding:16px 16px 18px}
   .d-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:0 0 auto}
+  .avatar{
+    width:42px;height:42px;flex:0 0 auto;border-radius:50%;overflow:hidden;
+    background:#f3e6cf;box-shadow:0 0 0 2px var(--ring, #4d8f45), 0 0 0 4px #fffdf7, 0 3px 8px rgba(120,85,45,.16);
+  }
+  .avatar img{display:block;width:100%;height:100%;object-fit:cover}
   .d-head h2{margin:0;font-size:19px;letter-spacing:-.02em;font-weight:800}
   .d-head h2 i{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink-3);margin-left:3px}
   .d-head .chip{margin-left:auto}
@@ -219,18 +256,30 @@
   @media (min-width:600px){
     h1{font-size:31px}
     .sub{font-size:14px}
-    .floor{grid-template-columns:1fr 1fr;gap:14px 10px;padding:16px 14px 18px}
-    .desk.boss{width:min(100%,380px)}
-    .scene{max-width:178px}
-    .desk.boss .scene{max-width:210px}
-    .bubble{font-size:12.5px;min-height:46px}
+    .bubble{font-size:12.5px}
+    .badge{font-size:11.5px}
     .detail,.board{padding:20px 22px}
-    .plate b{font-size:13.5px}
+    .avatar{width:46px;height:46px}
+  }
+  @media (max-width:599px){
+    .card{max-width:46%;gap:4px;filter:drop-shadow(0 4px 8px rgba(118,82,44,.18))}
+    .bubble{font-size:10.5px;line-height:1.35;padding:5px 8px 6px;border-radius:11px}
+    .bubble::after{width:8px;height:8px;bottom:-5px}
+    .badge{font-size:10px;padding:1.5px 7px 2.5px;gap:4px}
+    .card .badge > i{display:none}
+    /* 모바일에서는 고른 캐릭터의 말풍선만 띄운다 */
+    .card .bubble{display:none}
+    .card.sel .bubble{display:block}
+    .card.sel{transform:translate(-50%,0)}
+    .card.sel.c-minseong{left:54%;top:33%;flex-direction:column-reverse}
+    .card.sel.c-minseong .bubble::after{display:none}
+    .card.sel.c-keyring{left:30%;top:19%}
+    .card.sel.c-pickle{left:47%;top:34%}
+    .card.sel.c-muse{left:52%;top:29%}
+    .card.sel.c-bui{left:74%;top:27%}
   }
   @media (max-width:380px){
     .wrap{padding:0 12px}
-    .scene{max-width:130px}
-    .bubble{font-size:11.5px}
     .todo .txt{font-size:13.5px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -267,225 +316,42 @@
       <span class="chip" id="overall">오늘의 할 일 0/0</span>
     </div>
     <div class="floor" id="floor">
-      <div class="desk boss" role="button" tabindex="0" aria-pressed="false" data-m="minseong" aria-label="대표님, 오피스 주인">
-        <div class="bubble" data-bubble>다들 오늘도 잘 부탁해요.</div>
-        <div class="scene" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="안경을 쓰고 커피를 마시며 노트북을 보는 갈색 곰">
-            <ellipse cx="100" cy="194" rx="88" ry="5" fill="#000" opacity="0.07"/>
-            <rect x="52" y="84" width="96" height="66" rx="26" fill="#8b8375"/>
-            <path d="M58 152 q0 -46 42 -46 q42 0 42 46 z" fill="#f4eee2"/>
-            <path d="M84 108 l16 12 l16 -12" fill="none" stroke="#d9cdb9" stroke-width="3"/>
-            <circle cx="69" cy="45" r="14" fill="#8b5a3c"/>
-            <circle cx="69" cy="46" r="7.5" fill="#e9c6a6"/>
-            <circle cx="131" cy="45" r="14" fill="#8b5a3c"/>
-            <circle cx="131" cy="46" r="7.5" fill="#e9c6a6"/>
-            <circle cx="100" cy="74" r="37" fill="#8b5a3c"/>
-            <ellipse cx="100" cy="91" rx="20" ry="15" fill="#f0dcc4"/>
-            <ellipse cx="100" cy="84" rx="7.5" ry="5.5" fill="#3a2a20"/>
-            <path d="M100 91 v7" stroke="#3a2a20" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M100 98 q-8 6 -13 0" stroke="#3a2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <path d="M100 98 q8 6 13 0" stroke="#3a2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <circle cx="85" cy="69" r="4.2" fill="#33241b"/>
-            <circle cx="115" cy="69" r="4.2" fill="#33241b"/>
-            <circle cx="68" cy="90" r="7" fill="#e79a86" opacity="0.45"/>
-            <circle cx="132" cy="90" r="7" fill="#e79a86" opacity="0.45"/>
-            <g fill="none" stroke="#2f241c" stroke-width="3" stroke-linecap="round">
-              <circle cx="85" cy="70" r="11"/>
-              <circle cx="115" cy="70" r="11"/>
-              <path d="M96 70 h8"/>
-              <path d="M74 68 l-6 -2"/>
-              <path d="M126 68 l6 -2"/>
-            </g>
-            <rect x="14" y="140" width="172" height="24" rx="8" fill="#c98a52"/>
-            <rect x="14" y="140" width="172" height="9" rx="4" fill="#e2b183"/>
-            <rect x="24" y="158" width="18" height="34" rx="5" fill="#a56f3d"/>
-            <rect x="14" y="158" width="172" height="7" rx="3" fill="#b07a46"/>
-            <rect x="104" y="161" width="72" height="31" rx="5" fill="#b9884f"/>
-            <rect x="112" y="167" width="56" height="6" rx="3" fill="#a1713d"/>
-            <rect x="112" y="178" width="56" height="6" rx="3" fill="#a1713d"/>
-            <circle cx="140" cy="170" r="1.7" fill="#7d5730"/>
-            <circle cx="140" cy="181" r="1.7" fill="#7d5730"/>
-            <rect x="58" y="112" width="66" height="30" rx="5" fill="#5b6470"/>
-            <rect x="62" y="116" width="58" height="20" rx="3" fill="#dbe6ef"/>
-            <rect x="50" y="144" width="82" height="7" rx="3.5" fill="#4a525c"/>
-            <rect x="138" y="116" width="26" height="26" rx="7" fill="#fdfaf4" stroke="#e0d3c2" stroke-width="2"/>
-            <path d="M164 122 q10 7 0 14" stroke="#e0d3c2" stroke-width="3" fill="none"/>
-            <path d="M145 112 q4 -6 0 -11" stroke="#d3c6b4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M154 112 q4 -7 0 -13" stroke="#d3c6b4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="plate"><b>대표님</b><i>오피스 주인</i></div>
-        <div class="mini"><i data-mini></i></div>
-      </div>
+      <picture>
+        <source type="image/webp" srcset="office-bg.webp">
+        <img class="bg" src="office-bg.jpg" width="1402" height="1122" decoding="async" fetchpriority="high"
+             alt="햇살이 드는 나무 책상 오피스에서 다섯 캐릭터가 각자 자리에서 일하고 있는 일러스트">
+      </picture>
 
-      <div class="desk" role="button" tabindex="0" aria-pressed="false" data-m="pickle" aria-label="피클, 총괄 비서">
-        <div class="bubble" data-bubble>배차표 정리해서 올려둘게요.</div>
-        <div class="scene" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="초록 넥타이를 맨 갈색 곰">
-            <ellipse cx="100" cy="194" rx="88" ry="5" fill="#000" opacity="0.07"/>
-            <rect x="54" y="88" width="92" height="62" rx="24" fill="#6f8f4e"/>
-            <path d="M64 152 q0 -42 36 -42 q36 0 36 42 z" fill="#fbf7ee"/>
-            <path d="M92 112 h16 l-3 8 h-10 z" fill="#3f7a3a"/>
-            <path d="M100 120 l9 10 l-9 22 l-9 -22 z" fill="#4d8f45"/>
-            <circle cx="69" cy="45" r="14" fill="#8b5a3c"/>
-            <circle cx="69" cy="46" r="7.5" fill="#e9c6a6"/>
-            <circle cx="131" cy="45" r="14" fill="#8b5a3c"/>
-            <circle cx="131" cy="46" r="7.5" fill="#e9c6a6"/>
-            <circle cx="100" cy="74" r="37" fill="#8b5a3c"/>
-            <ellipse cx="100" cy="91" rx="20" ry="15" fill="#f0dcc4"/>
-            <ellipse cx="100" cy="84" rx="7.5" ry="5.5" fill="#3a2a20"/>
-            <path d="M100 91 v7" stroke="#3a2a20" stroke-width="2.6" stroke-linecap="round"/>
-            <path d="M100 98 q-8 6 -13 0" stroke="#3a2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <path d="M100 98 q8 6 13 0" stroke="#3a2a20" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-            <circle cx="85" cy="69" r="4.2" fill="#33241b"/>
-            <circle cx="115" cy="69" r="4.2" fill="#33241b"/>
-            <circle cx="68" cy="90" r="7" fill="#e79a86" opacity="0.45"/>
-            <circle cx="132" cy="90" r="7" fill="#e79a86" opacity="0.45"/>
-            <path d="M101 34 q1 -13 13 -16 q-2 14 -13 16 z" fill="#5da24f"/>
-            <path d="M99 34 q-1 -12 -12 -15 q2 13 12 15 z" fill="#7cc06a"/>
-            <path d="M100 38 v-6" stroke="#4d8f45" stroke-width="2.4" stroke-linecap="round"/>
-            <rect x="14" y="140" width="172" height="24" rx="8" fill="#c98a52"/>
-            <rect x="14" y="140" width="172" height="9" rx="4" fill="#e2b183"/>
-            <rect x="24" y="158" width="18" height="34" rx="5" fill="#a56f3d"/>
-            <rect x="14" y="158" width="172" height="7" rx="3" fill="#b07a46"/>
-            <rect x="104" y="161" width="72" height="31" rx="5" fill="#b9884f"/>
-            <rect x="112" y="167" width="56" height="6" rx="3" fill="#a1713d"/>
-            <rect x="112" y="178" width="56" height="6" rx="3" fill="#a1713d"/>
-            <circle cx="140" cy="170" r="1.7" fill="#7d5730"/>
-            <circle cx="140" cy="181" r="1.7" fill="#7d5730"/>
-            <rect x="126" y="114" width="56" height="26" rx="5" fill="#5b6470"/>
-            <rect x="130" y="118" width="48" height="16" rx="3" fill="#dbe6ef"/>
-            <rect x="118" y="142" width="72" height="7" rx="3.5" fill="#4a525c"/>
-          </svg>
-        </div>
-        <div class="plate"><b>피클</b><i>총괄 비서</i></div>
-        <div class="mini"><i data-mini></i></div>
-      </div>
+      <button type="button" class="spot" data-m="minseong" aria-pressed="false" aria-label="대표님, 오피스 주인"
+              style="left:44.9%;top:10.7%;width:19.7%;height:29.4%"></button>
+      <button type="button" class="spot" data-m="keyring" aria-pressed="false" aria-label="키링, 리서치·아이디어"
+              style="left:10%;top:36.9%;width:14.7%;height:20.6%"></button>
+      <button type="button" class="spot" data-m="pickle" aria-pressed="false" aria-label="피클, 총괄 비서"
+              style="left:20.3%;top:52.1%;width:20.9%;height:30%"></button>
+      <button type="button" class="spot" data-m="muse" aria-pressed="false" aria-label="뮤즈, 창작·콘텐츠"
+              style="left:59.2%;top:46.7%;width:17.1%;height:25.6%"></button>
+      <button type="button" class="spot" data-m="bui" aria-pressed="false" aria-label="부이, 큐레이터·생활"
+              style="left:77.7%;top:44.9%;width:14.3%;height:17.6%"></button>
 
-      <div class="desk" role="button" tabindex="0" aria-pressed="false" data-m="muse" aria-label="뮤즈, 창작·콘텐츠">
-        <div class="bubble" data-bubble>문장 다듬는 중이에요.</div>
-        <div class="scene" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="크림색 토끼가 태블릿을 보고 있다">
-            <ellipse cx="100" cy="194" rx="88" ry="5" fill="#000" opacity="0.07"/>
-            <rect x="54" y="92" width="92" height="58" rx="24" fill="#d9a894"/>
-            <ellipse cx="86" cy="34" rx="9" ry="27" fill="#f8eddc" transform="rotate(-10 86 34)"/>
-            <ellipse cx="86" cy="36" rx="4.5" ry="18" fill="#f0c7c2" transform="rotate(-10 86 36)"/>
-            <ellipse cx="114" cy="34" rx="9" ry="27" fill="#f8eddc" transform="rotate(10 114 34)"/>
-            <ellipse cx="114" cy="36" rx="4.5" ry="18" fill="#f0c7c2" transform="rotate(10 114 36)"/>
-            <path d="M60 152 q0 -44 40 -44 q40 0 40 44 z" fill="#e6bda9"/>
-            <path d="M88 108 l12 10 l12 -10 l0 44 l-24 0 z" fill="#fdf6ea"/>
-            <path d="M100 118 v34" stroke="#eadcc6" stroke-width="2.4"/>
-            <circle cx="100" cy="82" r="35" fill="#f8eddc"/>
-            <ellipse cx="100" cy="90" rx="15" ry="10" fill="#fdfaf3"/>
-            <ellipse cx="100" cy="86" rx="5" ry="3.8" fill="#e8a08f"/>
-            <path d="M100 90 v5" stroke="#c98b7a" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M100 95 q-6 5 -10 1" stroke="#c98b7a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <path d="M100 95 q6 5 10 1" stroke="#c98b7a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            <circle cx="86" cy="80" r="4" fill="#3b3030"/>
-            <circle cx="114" cy="80" r="4" fill="#3b3030"/>
-            <circle cx="72" cy="88" r="6.5" fill="#f2b3ab" opacity="0.55"/>
-            <circle cx="128" cy="88" r="6.5" fill="#f2b3ab" opacity="0.55"/>
-            <rect x="14" y="140" width="172" height="24" rx="8" fill="#c98a52"/>
-            <rect x="14" y="140" width="172" height="9" rx="4" fill="#e2b183"/>
-            <rect x="24" y="158" width="18" height="34" rx="5" fill="#a56f3d"/>
-            <rect x="14" y="158" width="172" height="7" rx="3" fill="#b07a46"/>
-            <rect x="104" y="161" width="72" height="31" rx="5" fill="#b9884f"/>
-            <rect x="112" y="167" width="56" height="6" rx="3" fill="#a1713d"/>
-            <rect x="112" y="178" width="56" height="6" rx="3" fill="#a1713d"/>
-            <circle cx="140" cy="170" r="1.7" fill="#7d5730"/>
-            <circle cx="140" cy="181" r="1.7" fill="#7d5730"/>
-            <rect x="62" y="112" width="68" height="32" rx="5" fill="#4a4038"/>
-            <rect x="66" y="116" width="60" height="24" rx="3" fill="#e8f1f4"/>
-            <rect x="72" y="121" width="26" height="3" rx="1.5" fill="#b8ccd6"/>
-            <rect x="72" y="127" width="38" height="3" rx="1.5" fill="#b8ccd6"/>
-            <rect x="72" y="133" width="18" height="3" rx="1.5" fill="#d5e2e9"/>
-          </svg>
-        </div>
-        <div class="plate"><b>뮤즈</b><i>창작·콘텐츠</i></div>
-        <div class="mini"><i data-mini></i></div>
+      <div class="card c-minseong" data-for="minseong" aria-hidden="true">
+        <p class="bubble" data-bubble>다들 오늘도 잘 부탁해요.</p>
+        <span class="badge"><b>대표님</b><i>오피스 주인</i><span class="mini"><i data-mini></i></span></span>
       </div>
-
-      <div class="desk" role="button" tabindex="0" aria-pressed="false" data-m="keyring" aria-label="키링, 리서치·아이디어">
-        <div class="bubble" data-bubble>이거 재밌는 기사 찾았어요.</div>
-        <div class="scene" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="파스텔 블루 병아리가 헤드폰을 쓰고 모니터를 보고 있다">
-            <ellipse cx="100" cy="194" rx="88" ry="5" fill="#000" opacity="0.07"/>
-            <rect x="52" y="90" width="96" height="60" rx="24" fill="#8f9aa6"/>
-            <ellipse cx="100" cy="146" rx="33" ry="24" fill="#a8dcf0"/>
-            <ellipse cx="100" cy="106" rx="33" ry="31" fill="#b6e4f5"/>
-            <ellipse cx="74" cy="130" rx="9" ry="14" fill="#a0d6ea" transform="rotate(-18 74 130)"/>
-            <ellipse cx="126" cy="130" rx="9" ry="14" fill="#a0d6ea" transform="rotate(18 126 130)"/>
-            <path d="M92 110 l16 0 l-8 9 z" fill="#f4a93a"/>
-            <circle cx="88" cy="102" r="4.2" fill="#2f3b45"/>
-            <circle cx="112" cy="102" r="4.2" fill="#2f3b45"/>
-            <circle cx="78" cy="114" r="6" fill="#f2a8a0" opacity="0.5"/>
-            <circle cx="122" cy="114" r="6" fill="#f2a8a0" opacity="0.5"/>
-            <path d="M100 76 q-4 -6 -1 -10" stroke="#8ec9de" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M104 77 q3 -6 0 -10" stroke="#8ec9de" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M68 98 q0 -40 32 -40 q32 0 32 40" stroke="#4f5f6b" stroke-width="7" fill="none" stroke-linecap="round"/>
-            <rect x="57" y="90" width="16" height="28" rx="8" fill="#4f5f6b"/>
-            <rect x="127" y="90" width="16" height="28" rx="8" fill="#4f5f6b"/>
-            <rect x="61" y="96" width="6" height="16" rx="3" fill="#7c8b96"/>
-            <rect x="131" y="96" width="6" height="16" rx="3" fill="#7c8b96"/>
-            <rect x="14" y="140" width="172" height="24" rx="8" fill="#c98a52"/>
-            <rect x="14" y="140" width="172" height="9" rx="4" fill="#e2b183"/>
-            <rect x="24" y="158" width="18" height="34" rx="5" fill="#a56f3d"/>
-            <rect x="14" y="158" width="172" height="7" rx="3" fill="#b07a46"/>
-            <rect x="104" y="161" width="72" height="31" rx="5" fill="#b9884f"/>
-            <rect x="112" y="167" width="56" height="6" rx="3" fill="#a1713d"/>
-            <rect x="112" y="178" width="56" height="6" rx="3" fill="#a1713d"/>
-            <circle cx="140" cy="170" r="1.7" fill="#7d5730"/>
-            <circle cx="140" cy="181" r="1.7" fill="#7d5730"/>
-            <rect x="22" y="112" width="48" height="34" rx="5" fill="#5d6672"/>
-            <rect x="27" y="117" width="38" height="24" rx="3" fill="#4c5461"/>
-            <circle cx="46" cy="129" r="2.6" fill="#8b96a3"/>
-            <rect x="40" y="146" width="12" height="4" rx="2" fill="#4c5461"/>
-            <rect x="16" y="150" width="60" height="4" rx="2" fill="#3f4752" opacity="0.6"/>
-          </svg>
-        </div>
-        <div class="plate"><b>키링</b><i>리서치·아이디어</i></div>
-        <div class="mini"><i data-mini></i></div>
+      <div class="card c-keyring" data-for="keyring" aria-hidden="true">
+        <p class="bubble" data-bubble>이거 재밌는 기사 찾았어요.</p>
+        <span class="badge"><b>키링</b><i>리서치·아이디어</i><span class="mini"><i data-mini></i></span></span>
       </div>
-
-      <div class="desk" role="button" tabindex="0" aria-pressed="false" data-m="bui" aria-label="부이, 큐레이터·생활">
-        <div class="bubble" data-bubble>이 코스 경치 좋아요.</div>
-        <div class="scene" aria-hidden="true">
-          <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" role="img" aria-label="노란 오리가 노트북과 머그컵 앞에 앉아 있다">
-            <ellipse cx="100" cy="194" rx="88" ry="5" fill="#000" opacity="0.07"/>
-            <rect x="54" y="90" width="92" height="60" rx="24" fill="#e3cfa8"/>
-            <ellipse cx="100" cy="148" rx="38" ry="30" fill="#f7c94f"/>
-            <ellipse cx="64" cy="148" rx="11" ry="18" fill="#f0bd3c" transform="rotate(-12 64 148)"/>
-            <ellipse cx="136" cy="148" rx="11" ry="18" fill="#f0bd3c" transform="rotate(12 136 148)"/>
-            <ellipse cx="100" cy="120" rx="21" ry="7" fill="#eec24c" opacity="0.45"/>
-            <circle cx="100" cy="94" r="29" fill="#ffdc78"/>
-            <ellipse cx="100" cy="106" rx="13" ry="8" fill="#f4a63a"/>
-            <ellipse cx="97" cy="104" rx="4" ry="2.2" fill="#e08f28"/>
-            <circle cx="88" cy="90" r="4.4" fill="#3a3126"/>
-            <circle cx="112" cy="90" r="4.4" fill="#3a3126"/>
-            <circle cx="76" cy="100" r="6" fill="#f2a07a" opacity="0.35"/>
-            <circle cx="124" cy="100" r="6" fill="#f2a07a" opacity="0.35"/>
-            <path d="M97 69 q-3 -8 1 -12" stroke="#eec24c" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path d="M103 69 q3 -8 -1 -12" stroke="#eec24c" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <rect x="14" y="140" width="172" height="24" rx="8" fill="#c98a52"/>
-            <rect x="14" y="140" width="172" height="9" rx="4" fill="#e2b183"/>
-            <rect x="24" y="158" width="18" height="34" rx="5" fill="#a56f3d"/>
-            <rect x="14" y="158" width="172" height="7" rx="3" fill="#b07a46"/>
-            <rect x="104" y="161" width="72" height="31" rx="5" fill="#b9884f"/>
-            <rect x="112" y="167" width="56" height="6" rx="3" fill="#a1713d"/>
-            <rect x="112" y="178" width="56" height="6" rx="3" fill="#a1713d"/>
-            <circle cx="140" cy="170" r="1.7" fill="#7d5730"/>
-            <circle cx="140" cy="181" r="1.7" fill="#7d5730"/>
-            <rect x="20" y="114" width="56" height="28" rx="5" fill="#5b6470"/>
-            <rect x="24" y="118" width="48" height="18" rx="3" fill="#dbe6ef"/>
-            <rect x="12" y="144" width="72" height="7" rx="3.5" fill="#4a525c"/>
-            <rect x="140" y="114" width="26" height="26" rx="7" fill="#fdfaf4" stroke="#e0d3c2" stroke-width="2"/>
-            <path d="M166 120 q10 7 0 14" stroke="#e0d3c2" stroke-width="3" fill="none"/>
-            <path d="M147 110 q4 -6 0 -11" stroke="#d3c6b4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M156 110 q4 -7 0 -13" stroke="#d3c6b4" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-          </svg>
-        </div>
-        <div class="plate"><b>부이</b><i>큐레이터·생활</i></div>
-        <div class="mini"><i data-mini></i></div>
+      <div class="card c-pickle" data-for="pickle" aria-hidden="true">
+        <p class="bubble" data-bubble>배차표 정리해서 올려둘게요.</p>
+        <span class="badge"><b>피클</b><i>총괄 비서</i><span class="mini"><i data-mini></i></span></span>
+      </div>
+      <div class="card c-muse" data-for="muse" aria-hidden="true">
+        <p class="bubble" data-bubble>문장 다듬는 중이에요.</p>
+        <span class="badge"><b>뮤즈</b><i>창작·콘텐츠</i><span class="mini"><i data-mini></i></span></span>
+      </div>
+      <div class="card c-bui" data-for="bui" aria-hidden="true">
+        <p class="bubble" data-bubble>이 코스 경치 좋아요.</p>
+        <span class="badge"><b>부이</b><i>큐레이터·생활</i><span class="mini"><i data-mini></i></span></span>
       </div>
     </div>
     <p class="hint">캐릭터를 누르면 말풍선이 바뀌고, 아래에 그 사람의 오늘 업무와 메모가 열립니다.</p>
@@ -494,7 +360,7 @@
   <!-- 선택한 멤버 상세 -->
   <section class="panel detail" id="detail" aria-label="선택한 멤버 상세">
     <div class="d-head">
-      <span class="dot" id="dDot" aria-hidden="true"></span>
+      <span class="avatar" id="dAvatarWrap" aria-hidden="true"><img id="dAvatar" src="avatars/pickle.jpg" alt=""></span>
       <h2><span id="dName">피클</span> <i id="dRole">총괄 비서</i></h2>
       <span class="chip" id="dCount">0/0</span>
     </div>
@@ -558,7 +424,7 @@
 
   var MEMBERS = [
     {
-      id: "minseong", name: "대표님", role: "오피스 주인", short: "오피스 총괄", color: "#8b5a3c",
+      id: "minseong", name: "대표님", role: "오피스 주인", short: "오피스 총괄", color: "#8b5a3c", avatar: "avatars/minseong.jpg",
       desc: "이 오피스의 주인입니다. 네 AI에게 오늘 할 일을 정해 주고, 아래 지시사항에 해 두고 싶은 일을 적어 두면 됩니다.",
       task: "오피스 총괄 · 오늘 지시사항 정리 · 저녁 가족 일정 확인",
       memoLabel: "지시사항 · 오늘의 메모",
@@ -570,7 +436,7 @@
       ]
     },
     {
-      id: "pickle", name: "피클", role: "총괄 비서", short: "총괄 비서", color: "#4d8f45",
+      id: "pickle", name: "피클", role: "총괄 비서", short: "총괄 비서", color: "#4d8f45", avatar: "avatars/pickle.jpg",
       desc: "우리 회사 배차와 일정, 카드 한도, 아침 브리핑, 생필품 최저가, 점심 맛집 리뷰까지 행정과 일정을 챙깁니다.",
       task: "이번 주 배차표와 아침 브리핑 정리 중",
       memoLabel: "메모 · 지시사항",
@@ -583,7 +449,7 @@
       ]
     },
     {
-      id: "keyring", name: "키링", role: "리서치·아이디어", short: "리서치·아이디어", color: "#3f8fae",
+      id: "keyring", name: "키링", role: "리서치·아이디어", short: "리서치·아이디어", color: "#3f8fae", avatar: "avatars/keyring.jpg",
       desc: "자료를 찾아 요약하고, 다음에 해볼 만한 아이디어를 제안합니다. 궁금한 건 먼저 찾아 두는 쪽이에요.",
       task: "주말에 읽을 클래식 소식과 최저가 후보 조사 중",
       memoLabel: "메모",
@@ -595,7 +461,7 @@
       ]
     },
     {
-      id: "bui", name: "부이", role: "큐레이터·생활", short: "큐레이터·생활", color: "#c99527",
+      id: "bui", name: "부이", role: "큐레이터·생활", short: "큐레이터·생활", color: "#c99527", avatar: "avatars/bui.jpg",
       desc: "동네와 출장지 맛집, 자전거 라이딩 코스, 클래식과 커피 취향을 골라 드립니다.",
       task: "주말 라이딩 코스와 점심 맛집 후보 고르는 중",
       memoLabel: "메모",
@@ -607,7 +473,7 @@
       ]
     },
     {
-      id: "muse", name: "뮤즈", role: "창작·콘텐츠", short: "창작·콘텐츠", color: "#b4705c",
+      id: "muse", name: "뮤즈", role: "창작·콘텐츠", short: "창작·콘텐츠", color: "#b4705c", avatar: "avatars/muse.jpg",
       desc: "글쓰기, 이미지, 콘텐츠 기획을 맡습니다. 오피스 소식과 문구도 뮤즈가 씁니다.",
       task: "오피스 소개 문구와 가족 앨범 캡션 다듬는 중",
       memoLabel: "메모",
@@ -726,19 +592,26 @@
     return { done: done, total: arr.length };
   }
 
+  function cardOf(id) {
+    return document.querySelector('.card[data-for="' + id + '"]');
+  }
+
   function renderDesks() {
-    var desks = document.querySelectorAll(".desk");
-    for (var i = 0; i < desks.length; i++) {
-      var d = desks[i], id = d.getAttribute("data-m"), m = memberById(id);
+    var spots = document.querySelectorAll(".spot");
+    for (var i = 0; i < spots.length; i++) {
+      var s = spots[i], id = s.getAttribute("data-m"), m = memberById(id);
       var selected = id === state.selected;
-      d.setAttribute("aria-pressed", selected ? "true" : "false");
-      var bubble = d.querySelector("[data-bubble]");
+      s.setAttribute("aria-pressed", selected ? "true" : "false");
+      var card = cardOf(id);
+      if (!card) continue;
+      card.classList.toggle("sel", selected);
+      var bubble = card.querySelector("[data-bubble]");
       if (bubble) {
         var idx = bubbleIdx[id] || 0;
         bubble.textContent = m.lines[idx % m.lines.length];
       }
       var p = progressOf(id);
-      var bar = d.querySelector("[data-mini]");
+      var bar = card.querySelector("[data-mini]");
       if (bar) bar.style.width = (p.total ? Math.round(p.done / p.total * 100) : 0) + "%";
     }
   }
@@ -759,7 +632,10 @@
     document.getElementById("dRole").textContent = m.role;
     document.getElementById("dDesc").textContent = m.desc;
     document.getElementById("dTask").textContent = m.task;
-    document.getElementById("dDot").style.background = m.color;
+    var av = document.getElementById("dAvatar");
+    if (av) { av.src = m.avatar; av.alt = ""; }
+    var avWrap = document.getElementById("dAvatarWrap");
+    if (avWrap) avWrap.style.setProperty("--ring", m.color);
     document.getElementById("dMemoLabel").textContent = m.memoLabel;
 
     var p = progressOf(m.id);
@@ -916,16 +792,19 @@
 
   /* ── events ──────────────────────────────── */
   document.getElementById("floor").addEventListener("click", function (e) {
-    var desk = e.target.closest ? e.target.closest(".desk") : null;
-    if (desk) selectMember(desk.getAttribute("data-m"));
+    var t = e.target;
+    var spot = t.closest ? t.closest(".spot") : null;
+    if (spot) { selectMember(spot.getAttribute("data-m")); return; }
+    var card = t.closest ? t.closest(".card") : null;
+    if (card) selectMember(card.getAttribute("data-for"));
   });
 
   document.getElementById("floor").addEventListener("keydown", function (e) {
     if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
-    var desk = e.target.closest ? e.target.closest(".desk") : null;
-    if (!desk) return;
+    var spot = e.target.closest ? e.target.closest(".spot") : null;
+    if (!spot) return;
     e.preventDefault();
-    selectMember(desk.getAttribute("data-m"));
+    selectMember(spot.getAttribute("data-m"));
   });
 
   document.getElementById("todos").addEventListener("click", function (e) {
