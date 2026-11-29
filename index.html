@@ -98,11 +98,6 @@
     opacity:0;transition:opacity .3s ease;pointer-events:none;
   }
   .spot[aria-pressed="true"]::before{opacity:1;animation:halo 3.6s ease-in-out infinite}
-  .spot[aria-pressed="true"]::after{
-    content:"";position:absolute;inset:-3% -2%;border-radius:50%;
-    border:1.5px solid rgba(255,232,190,.55);
-    opacity:.9;pointer-events:none;
-  }
   @keyframes halo{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 
   /* 말풍선 + 이름 배지 */
@@ -110,7 +105,7 @@
     position:absolute;z-index:3;
     display:flex;flex-direction:column;align-items:center;gap:5px;
     transform:translate(-50%,-100%);
-    width:max-content;max-width:210px;
+    width:max-content;max-width:150px;
     cursor:pointer;
     filter:drop-shadow(0 6px 11px rgba(118,82,44,.20));
   }
@@ -120,6 +115,7 @@
     border:1.5px solid rgba(214,187,150,.95);
     font-size:12px;line-height:1.42;font-weight:600;color:#5a4a39;
     text-align:center;overflow-wrap:anywhere;
+    max-width:100%;min-width:0;
   }
   .bubble::after{
     content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;
@@ -147,11 +143,11 @@
   .card.sel .badge .mini > i{background:#d9f0c9}
 
   /* 캐릭터별 말풍선 자리 (캐릭터 머리 위) */
-  .c-minseong{left:54%;top:12%}
-  .c-keyring{left:17.4%;top:38.1%}
-  .c-pickle{left:30.3%;top:53.4%}
-  .c-muse{left:67.4%;top:48.1%}
-  .c-bui{left:84.6%;top:46.8%}
+  .c-minseong{left:33%;top:11.5%;transform:translate(-50%,0)}
+  .c-keyring{left:17.4%;top:37.6%}
+  .c-pickle{left:30.3%;top:52.8%}
+  .c-muse{left:67.4%;top:47.6%}
+  .c-bui{left:84.6%;top:61%;transform:translate(-50%,0);flex-direction:column-reverse}
 
   .hint{margin:10px 4px 8px;font-size:11.5px;color:var(--ink-3);text-align:center}
 
@@ -262,8 +258,8 @@
     .avatar{width:46px;height:46px}
   }
   @media (max-width:599px){
-    .card{max-width:46%;gap:4px;filter:drop-shadow(0 4px 8px rgba(118,82,44,.18))}
-    .bubble{font-size:10.5px;line-height:1.35;padding:5px 8px 6px;border-radius:11px}
+    .card{max-width:44%;gap:4px;filter:drop-shadow(0 4px 8px rgba(118,82,44,.18))}
+    .bubble{font-size:10.5px;line-height:1.34;padding:5px 8px 6px;border-radius:11px}
     .bubble::after{width:8px;height:8px;bottom:-5px}
     .badge{font-size:10px;padding:1.5px 7px 2.5px;gap:4px}
     .card .badge > i{display:none}
@@ -271,12 +267,10 @@
     .card .bubble{display:none}
     .card.sel .bubble{display:block}
     .card.sel{transform:translate(-50%,0)}
-    .card.sel.c-minseong{left:54%;top:33%;flex-direction:column-reverse}
-    .card.sel.c-minseong .bubble::after{display:none}
-    .card.sel.c-keyring{left:30%;top:19%}
-    .card.sel.c-pickle{left:47%;top:34%}
-    .card.sel.c-muse{left:52%;top:29%}
-    .card.sel.c-bui{left:74%;top:27%}
+    .card.sel.c-keyring{left:31%;top:16%}
+    .card.sel.c-pickle{left:47%;top:31%}
+    .card.sel.c-muse{left:52%;top:26%}
+    .card.sel.c-bui{left:76%;top:61%}
   }
   @media (max-width:380px){
     .wrap{padding:0 12px}
